@@ -1342,3 +1342,23 @@ body,.site-header { background: var(--page); }
 @media (max-width: 480px) {
   .news-target-name { min-width: 0; margin-right: 8px; }
 }
+.visitor-ledger { position: relative; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 16px 0 17px; color: var(--muted); font-size: 12px; }
+.visitor-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.visitor-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; color: var(--muted); white-space: nowrap; }
+.visitor-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); flex-shrink: 0; }
+.visitor-metrics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; line-height: 1.5; }
+.visitor-stat { white-space: nowrap; }
+.visitor-stat strong { font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink); margin-right: 2px; }
+.visitor-sep { color: #9ab0c9; }
+.visitor-footprint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.visitor-regions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.visitor-regions li { font-size: 10.5px; font-weight: 500; letter-spacing: .5px; line-height: 1.4; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-variant-numeric: tabular-nums; cursor: default; transition: border-color .2s, color .2s, background-color .2s; }
+.visitor-regions li:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-soft); }
+.visitor-map-link { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 12px; white-space: nowrap; }
+.visitor-map-link:hover { text-decoration: underline; }
+.visitor-beacon { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; left: 0; bottom: 0; }
+@media (max-width: 600px) {
+  .visitor-ledger { padding: 14px 0 15px; gap: 9px 16px; }
+  .visitor-summary { gap: 6px 14px; }
+}
+@media print { .visitor-beacon { display: none !important; } }

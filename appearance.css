@@ -11,10 +11,10 @@
 .theme-options button:hover:not([aria-pressed="true"]) { background: var(--accent-soft); }
 .theme-options p { grid-column: 1/-1; margin: 3px 2px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 /* The same counter element stays mounted, with its original ID and source URL. */
-.content-open .site-bottom > .flex.justify-center.mb-8 { display: none; }
+.content-open .site-bottom > .visitor-ledger { display: none; }
 
 :root { --garden-page: 245,247,252; }
-body,.site-header,.site-bottom,.journey-route,.research-direction,.research-goal,.project-card { transition: background-color .9s ease,color .9s ease,border-color .9s ease; }
+body,.site-header,.site-bottom,.visitor-ledger,.journey-route,.research-direction,.research-goal,.project-card { transition: background-color .9s ease,color .9s ease,border-color .9s ease; }
 .scene-enhanced .guide-viewport::after { background: linear-gradient(90deg,rgba(var(--garden-page),1) 0%,rgba(var(--garden-page),.96) 23%,rgba(var(--garden-page),.85) 34%,rgba(var(--garden-page),.21) 48%,transparent 59%); }
 .scene-enhanced.content-open .guide-viewport::after { background: linear-gradient(90deg,rgba(var(--garden-page),1) 0px,rgba(var(--garden-page),1) calc(var(--reader-edge,62.5vw) - 28px),rgba(var(--garden-page),.97) var(--reader-edge,62.5vw),rgba(var(--garden-page),.68) calc(var(--reader-edge,62.5vw) + 40px),rgba(var(--garden-page),.18) calc(var(--reader-edge,62.5vw) + 95px),rgba(var(--garden-page),0) calc(var(--reader-edge,62.5vw) + 145px)); }
 .guide-backdrop { background: radial-gradient(ellipse at 80% 55%,var(--accent-soft),var(--page) 80%); }
@@ -63,6 +63,9 @@ html[data-theme="night"] .project-bottom,html[data-theme="night"] .modality-list
 html[data-theme="night"] .chapter-navigation button { background: #1a2c44; border-color: #526c8f; color: #c9def7; }
 html[data-theme="night"] .chapter-navigation .next-stop { background: #4877b7; color: #fff; }
 html[data-theme="night"] .site-bottom,html[data-theme="night"] .content-open .site-bottom { background: var(--page); }
+html[data-theme="night"] .visitor-sep { color: #567093; }
+html[data-theme="night"] .visitor-regions li { border-color: #354c6c; color: var(--muted); }
+html[data-theme="night"] .visitor-regions li:hover { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
 html[data-theme="night"] .asset-credits { border-color: var(--line); color: var(--muted); }
 html[data-theme="night"] ::selection { background: #395d8b; color: #fff; }
 @media (max-width: 1150px) { .site-header { gap: 18px; }.main-nav { gap: 17px; }.theme-toggle span,.sound-toggle span { display: none; }.theme-toggle,.sound-toggle { width: 34px; padding: 0; } }
@@ -86,7 +89,7 @@ html[data-theme="night"] ::selection { background: #395d8b; color: #fff; }
   .scene-enhanced.content-open .journey-layout > .guide-stage { right: 150px; }
   .scene-enhanced.content-open .guide-viewport::after { background: linear-gradient(180deg,rgba(var(--garden-page),.2),rgba(var(--garden-page),0) 25%,rgba(var(--garden-page),0) 70%,rgba(var(--garden-page),.5)); }
 }
-@media (prefers-reduced-motion: reduce) { body,.site-header,.site-bottom,.journey-route,.research-direction,.research-goal,.project-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { body,.site-header,.site-bottom,.visitor-ledger,.journey-route,.research-direction,.research-goal,.project-card { transition: none; } }
 
 /* A dedicated lane for the running guide, with labels below its feet. */
 .scene-enhanced .journey-route { padding-top: 6px; padding-bottom: 9px; }

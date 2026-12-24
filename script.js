@@ -418,6 +418,45 @@
     if (Number.isFinite(entry?.scrollY)) window.scrollTo({top: entry.scrollY, behavior: 'instant'});
     queuePaperExhibit(); renderState();
   }, {once: true});
+  (() => {
+    const visitorsEl = document.querySelector('[data-visitor-count]');
+    const viewsEl = document.querySelector('[data-pageview-count]');
+    if (!visitorsEl || !viewsEl) return;
+    const BASE_VISITORS = 1810;
+    const BASE_VIEWS = 2342;
+    const API = 'https://abacus.jasoncameron.dev';
+    const NS = 'step-out.github.io';
+    const isProd = location.hostname === 'step-out.github.io';
+    const format = n => Number(n).toLocaleString('en-US');
+
+    let seenBefore = false;
+    try { seenBefore = localStorage.getItem('step-out-visitor-v1') === '1'; } catch {}
+
+    const viewsUrl = `${API}/${isProd ? 'hit' : 'info'}/${NS}/pageviews-ojtg`;
+    const visitorsUrl = `${API}/${isProd && !seenBefore ? 'hit' : 'info'}/${NS}/visitors-ojtg`;
+
+    fetch(viewsUrl, {mode: 'cors', credentials: 'omit'})
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (d && Number.isFinite(d.value) && d.value > 0) {
+          viewsEl.textContent = format(BASE_VIEWS + d.value);
+        }
+      })
+      .catch(() => {});
+
+    fetch(visitorsUrl, {mode: 'cors', credentials: 'omit'})
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (!d) return;
+        if (isProd && !seenBefore && Number.isFinite(d.value) && d.value > 0) {
+          try { localStorage.setItem('step-out-visitor-v1', '1'); } catch {}
+        }
+        if (Number.isFinite(d.value) && d.value > 0) {
+          visitorsEl.textContent = format(BASE_VISITORS + d.value);
+        }
+      })
+      .catch(() => {});
+  })();
   if (new URLSearchParams(location.search).has('scene-debug')) {
     window.__journeyUI = () => ({...state, transition: animations.size > 0});
   }
