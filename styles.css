@@ -1146,7 +1146,7 @@ body,.site-header { background: var(--page); }
 .research-goal .map-overline { display: block; font-size: 10px; letter-spacing: 1.5px; margin-bottom: 8px; }
 .research-goal h3 { font: 29px/1.2 var(--serif); letter-spacing: -.6px; color: var(--accent-dark); }
 .research-goal .goal-link { font: 28px/1 var(--serif); color: #8aa7ca; }
-.research-testbed { flex-shrink: 0; }
+.research-testbed { flex-shrink: 1; text-align: right; }
 .research-testbed strong { font: 25px/1.2 var(--serif); color: var(--accent-dark); }
 .research-directions { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding-top: 28px; --map-branch-y: 27px; }
 .research-directions::before { content: ""; position: absolute; width: 1px; top: 0; bottom: 22%; left: 50%; background: #b7cce5; }
@@ -1255,6 +1255,7 @@ body,.site-header { background: var(--page); }
   .publication-count { font-size: 12px; }
   .year-filters button { font-size: 14px; padding: 4px 10px; }
   .research-goal h3 { max-width: 190px; }
+  .research-testbed { max-width: 190px; }
   .research-direction { padding: 11px 12px 13px; }
   .direction-topline { min-height: 28px; }
   .direction-art { height: 23px; margin: 4px 0 7px; }
