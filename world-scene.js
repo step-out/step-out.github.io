@@ -93,7 +93,7 @@ async function createWorld() {
   const modelsLoaded=true,character=await characterJob;
   const guide=character.root;world.add(guide);
   const shadow=mesh(new THREE.CircleGeometry(.54,32),new THREE.MeshBasicMaterial({color:0x2d4358,transparent:true,opacity:.13,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.237;shadow.castShadow=false;
-  let exhibit='nativeseg';function updateExhibit(){if(textures[exhibit])exhibits.forEach(p=>{p.material.map=textures[exhibit];p.material.needsUpdate=true;});}
+  let exhibit='vivid';function updateExhibit(){if(textures[exhibit])exhibits.forEach(p=>{p.material.map=textures[exhibit];p.material.needsUpdate=true;});}
   let width=1,height=1,time=0,frames=0,last=0,raf=0,index=0,targetIndex=0,progress=0,from=0,travelTime=0,travelling=false,travelGoal=0,travelDuration=2.65,sideStep=.82;
   let motion=!reduced.matches&&!document.body.classList.contains('motion-paused'),visible=!document.hidden,action='wave',actionTime=0,cycle=0,idleUntil=2.5,ready=false;
   let orbit=0,orbitTarget=0,pitch=0,pitchTarget=0,drag=null,lastAction='',hoveredStop=null;

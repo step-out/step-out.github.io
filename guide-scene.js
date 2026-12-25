@@ -18,7 +18,7 @@ async function createGuide(container) {
   const departureDuration = .25, walkingDuration = 1.65, arrivalDuration = .30;
   const journeyDuration = departureDuration + walkingDuration + arrivalDuration;
   let characterArea = null, hoverTime = -10, actionState = '', activeAtlas = 'base';
-  let exhibit = 'nativeseg';
+  let exhibit = 'vivid';
   let renderedPose = null, poseState = '';
   const stops = [
     ['about', 'Welcome', 'A little journey'], ['research-map', 'Research', 'Ideas & directions'],
