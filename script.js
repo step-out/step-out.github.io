@@ -492,9 +492,6 @@
         .catch(() => {});
 
     loadSnapshot('./assets/hf-downloads.json');
-    if (location.hostname === 'step-out.github.io') {
-      loadSnapshot('https://cdn.jsdelivr.net/gh/step-out/step-out.github.io@master/assets/hf-downloads.json');
-    }
 
     byRepo.forEach((_, repo) => {
       const url = `https://huggingface.co/api/datasets/${repo}?expand%5B%5D=downloads&expand%5B%5D=downloadsAllTime`;
