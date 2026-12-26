@@ -2,7 +2,7 @@ name: Sync Hugging Face Downloads
 
 on:
   schedule:
-    - cron: '15 4 * * *'
+    - cron: '15 4 1 * *'
   workflow_dispatch:
 
 permissions:
