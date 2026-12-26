@@ -457,6 +457,53 @@
       })
       .catch(() => {});
   })();
+  (() => {
+    const nodes = [...document.querySelectorAll('[data-hf-dataset]')];
+    if (!nodes.length) return;
+    const format = n => Number(n).toLocaleString('en-US');
+    const byRepo = new Map();
+    nodes.forEach(node => {
+      const repo = node.dataset.hfDataset;
+      if (repo) byRepo.set(repo, {node, best: Number(node.dataset.hfFallback) || 0});
+    });
+
+    const apply = (repo, allTime, monthly) => {
+      const item = byRepo.get(repo);
+      if (!item) return;
+      const total = Math.max(item.best, Number(allTime) || 0);
+      if (total <= 0) return;
+      item.best = total;
+      const countEl = item.node.querySelector('[data-hf-count]');
+      if (countEl) countEl.textContent = format(total);
+      if (Number(monthly) > 0) {
+        item.node.title = `${format(total)} total downloads (${format(monthly)} in the last 30 days) · Hugging Face`;
+      }
+    };
+
+    const loadSnapshot = url =>
+      fetch(url, {mode: 'cors', credentials: 'omit', cache: 'no-cache'})
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data || typeof data !== 'object') return;
+          for (const [repo, stats] of Object.entries(data)) {
+            apply(repo, stats?.downloadsAllTime, stats?.downloads);
+          }
+        })
+        .catch(() => {});
+
+    loadSnapshot('./assets/hf-downloads.json');
+    if (location.hostname === 'step-out.github.io') {
+      loadSnapshot('https://cdn.jsdelivr.net/gh/step-out/step-out.github.io@master/assets/hf-downloads.json');
+    }
+
+    byRepo.forEach((_, repo) => {
+      const url = `https://huggingface.co/api/datasets/${repo}?expand%5B%5D=downloads&expand%5B%5D=downloadsAllTime`;
+      fetch(url, {mode: 'cors', credentials: 'omit', cache: 'no-store'})
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (d) apply(repo, d.downloadsAllTime, d.downloads); })
+        .catch(() => {});
+    });
+  })();
   if (new URLSearchParams(location.search).has('scene-debug')) {
     window.__journeyUI = () => ({...state, transition: animations.size > 0});
   }

@@ -1,0 +1,95 @@
+name: Sync Hugging Face Downloads
+
+on:
+  schedule:
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest Hugging Face dataset download counts
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          import urllib.request
+
+          REPOS = [
+              "ChengqianMa/Duplex-MPE",
+              "ChengqianMa/C3",
+          ]
+
+          json_path = pathlib.Path("assets/hf-downloads.json")
+          existing = {}
+          if json_path.exists():
+              existing = json.loads(json_path.read_text(encoding="utf-8"))
+
+          updated = dict(existing)
+          for repo in REPOS:
+              url = f"https://huggingface.co/api/datasets/{repo}?expand%5B%5D=downloads&expand%5B%5D=downloadsAllTime"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              prev_all = int(existing.get(repo, {}).get("downloadsAllTime", 0))
+              all_time = max(prev_all, int(data.get("downloadsAllTime") or 0))
+              monthly = int(data.get("downloads") or 0)
+              if all_time > 0:
+                  updated[repo] = {
+                      "downloadsAllTime": all_time,
+                      "downloads": monthly,
+                  }
+
+          with open(json_path, "w", encoding="utf-8", newline="\n") as f:
+              f.write(json.dumps(updated, indent=2) + "\n")
+
+          with open("index.html", "r", encoding="utf-8", newline="") as f:
+              html = f.read()
+
+          for repo, stats in updated.items():
+              total = stats["downloadsAllTime"]
+              monthly = stats["downloads"]
+              formatted = f"{total:,}"
+              title_str = (
+                  f"{formatted} total downloads ({monthly:,} in the last 30 days) · Hugging Face"
+                  if monthly > 0
+                  else f"{formatted} total downloads · Hugging Face"
+              )
+              pattern = (
+                  r'(data-hf-dataset="' + re.escape(repo) + r'"\s+data-hf-fallback=")(\d+)("'
+                  r'\s+title=")([^"]*?)("(?:(?!</a>)[\s\S])*?<strong data-hf-count>)([\d,]+)(</strong>)'
+              )
+              html = re.sub(
+                  pattern,
+                  lambda m: f"{m.group(1)}{total}{m.group(3)}{title_str}{m.group(5)}{formatted}{m.group(7)}",
+                  html,
+              )
+
+          with open("index.html", "w", encoding="utf-8", newline="") as f:
+              f.write(html)
+          PY
+
+      - name: Commit and push if counts changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- assets/hf-downloads.json index.html; then
+            echo "No changes in download counts."
+            exit 0
+          fi
+          git config user.name "step-out"
+          git config user.email "chengqianma@yeah.net"
+          git add assets/hf-downloads.json index.html
+          git commit -m "Sync Hugging Face dataset download counts"
+          git push origin HEAD:master
+          curl -fsSL "https://purge.jsdelivr.net/gh/step-out/step-out.github.io@master/assets/hf-downloads.json" >/dev/null 2>&1 || true
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1 || true

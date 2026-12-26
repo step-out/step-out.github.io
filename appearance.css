@@ -63,7 +63,8 @@ html[data-theme="night"] .project-bottom,html[data-theme="night"] .modality-list
 html[data-theme="night"] .chapter-navigation button { background: #1a2c44; border-color: #526c8f; color: #c9def7; }
 html[data-theme="night"] .chapter-navigation .next-stop { background: #4877b7; color: #fff; }
 html[data-theme="night"] .site-bottom,html[data-theme="night"] .content-open .site-bottom { background: var(--page); }
-html[data-theme="night"] .visitor-sep { color: #567093; }
+html[data-theme="night"] .visitor-sep,html[data-theme="night"] .paper-note-sep { color: #567093; }
+html[data-theme="night"] .paper-note a.paper-downloads:hover strong { color: var(--ink); }
 html[data-theme="night"] .visitor-regions li { border-color: #354c6c; color: var(--muted); }
 html[data-theme="night"] .visitor-regions li:hover { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
 html[data-theme="night"] .asset-credits { border-color: var(--line); color: var(--muted); }
